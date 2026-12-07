@@ -1,8 +1,10 @@
 // Generates the static site (one real HTML file per URL). Run: node build.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const SITE = 'https://www.panhandleplumbingandpools.com'; // <-- CHANGE to your real domain (used in canonical tags + sitemap)
+const SITE = 'https://www.example.com'; // <-- CHANGE to your real domain (used in canonical tags + sitemap)
+const YEAR = new Date().getFullYear();
 const TODAY = new Date().toISOString().slice(0, 10);
-const ctx = { document: { getElementById: () => null }, LOGO: '/assets/logo.png' };
+
+const ctx = { document: { getElementById: () => null } };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'src/data.js'), 'utf8'), ctx);
 const { pages, SV, FX, AR, PH, TEL, BN } = ctx;
@@ -28,14 +30,14 @@ const header = cur => `<header><div class="wrap top"><a class="brand" href="/"><
 
 const footer = `<footer><div class="wrap"><div><h3>${BN}, LLC</h3>Navarre, FL<br><a href="${TEL}">${PH}</a>Licensed &amp; insured</div>
 <div><h3>Quick links</h3><a href="/">Home</a><a href="/about/">About</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a><a href="/services/">Services</a><a href="/service-areas/">Service areas</a></div>
-<div><h3>Service areas</h3>${AR.map(x => `<a href="${areaPath(x)}">${x}</a>`).join('')}</div></div></footer>`;
+<div><h3>Service areas</h3>${AR.map(x => `<a href="${areaPath(x)}">${x}</a>`).join('')}</div></div>
+<div class="wrap legal">&copy; ${YEAR} ${BN}. All rights reserved. &middot; <a href="/privacy-policy/">Privacy Policy</a></div></footer>`;
 
 function fixLinks(html) {
   return html.replace(/href="#([a-z0-9-]+)"/g, (m, s) => (s === 'home' ? 'href="/"' : pages[s] ? `href="${pages[s].p}"` : m));
 }
 
 function ld(pg) {
-  const url = SITE + pg.p;
   return JSON.stringify([
     { '@context': 'https://schema.org', '@type': 'Plumber', name: BN, url: SITE + '/', telephone: '+1-850-362-9295', image: SITE + '/assets/logo.png',
       address: { '@type': 'PostalAddress', addressLocality: 'Navarre', addressRegion: 'FL', addressCountry: 'US' },
@@ -49,7 +51,7 @@ function render(pg) {
   let body = fixLinks(pg.b());
   const crumbs = '<a href="/">Home</a>' + pg.c.map(c => ` / <a href="${c[0]}">${c[1]}</a>`).join('');
   body = body.replace('<div class="crumbs" id="bc"></div>', `<div class="crumbs" aria-label="Breadcrumb">${crumbs}</div>`)
-    .replace('<form id="f">', '<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">') // <-- CHANGE (see README)
+    .replace('<form id="f">', '<form action="https://formspree.io/f/xaeoowko" method="POST">') // Formspree form ID
     .replace('Name<input required', 'Name<input name="name" required').replace('Phone<input type="tel" required', 'Phone<input name="phone" type="tel" required')
     .replace('Service needed<select>', 'Service needed<select name="service">').replace('City<select>', 'City<select name="city">')
     .replace('<textarea rows="4">', '<textarea name="message" rows="4">')
@@ -72,6 +74,7 @@ function render(pg) {
 ${header(pg.p)}
 <main>${body}</main>
 ${footer}
+<a class="callbar" href="${TEL}">Call Now: ${PH}</a>
 </body></html>
 `;
 }
