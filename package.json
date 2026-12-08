@@ -1,0 +1,5 @@
+{
+  "name": "panhandle-plumbing-and-pools",
+  "private": true,
+  "scripts": { "build": "node build.js" }
+}

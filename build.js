@@ -4,7 +4,10 @@ const SITE = 'https://www.example.com'; // <-- CHANGE to your real domain (used 
 const YEAR = new Date().getFullYear();
 const TODAY = new Date().toISOString().slice(0, 10);
 
-const ctx = { document: { getElementById: () => null } };
+let FAQ;
+try { FAQ = JSON.parse(fs.readFileSync(path.join(__dirname, 'src/faq.json'), 'utf8')); }
+catch (e) { console.error('\nERROR in src/faq.json: ' + e.message + '\nCheck for a missing comma or quotation mark near the line you edited.\n'); process.exit(1); }
+const ctx = { document: { getElementById: () => null }, FAQ };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'src/data.js'), 'utf8'), ctx);
 const { pages, SV, FX, AR, PH, TEL, BN } = ctx;
@@ -19,7 +22,7 @@ const out = (p, html) => {
 const a = (p, l, cur) => `<a href="${p}"${cur === p ? ' class="on" aria-current="page"' : ''}>${l}</a>`;
 
 function nav(cur) {
-  return `<ul class="wrap"><li>${a('/', 'Home', cur)}</li><li>${a('/about/', 'About', cur)}</li><li>${a('/reviews/', 'Reviews', cur)}</li><li>${a('/contact/', 'Contact', cur)}</li>` +
+  return `<ul class="wrap"><li>${a('/', 'Home', cur)}</li><li>${a('/about/', 'About', cur)}</li><li>${a('/reviews/', 'Reviews', cur)}</li><li>${a('/contact/', 'Contact', cur)}</li><li>${a('/faq/', 'Pricing &amp; FAQs', cur)}</li>` +
     `<li><button aria-haspopup="true">Services ▾</button><div class="dd">${a('/services/', 'All services', cur)}${SV.map(s => a(s[0], s[1], cur)).join('')}` +
     `${FX.map(f => `<a class="sub" href="/services/fixture-replacement/${f[0]}/">${f[1]}</a>`).join('')}</div></li>` +
     `<li><button aria-haspopup="true">Service Areas ▾</button><div class="dd">${a('/service-areas/', 'All areas', cur)}${AR.map(x => a(areaPath(x), x, cur)).join('')}</div></li></ul>`;
@@ -29,7 +32,7 @@ const header = cur => `<header><div class="wrap top"><a class="brand" href="/"><
 <a class="call" href="${TEL}"><span>24/7 Emergency Plumber: </span>${PH}</a></div><nav aria-label="Main">${nav(cur)}</nav></header>`;
 
 const footer = `<footer><div class="wrap"><div><h3>${BN}, LLC</h3>Navarre, FL<br><a href="${TEL}">${PH}</a>Licensed &amp; insured</div>
-<div><h3>Quick links</h3><a href="/">Home</a><a href="/about/">About</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a><a href="/services/">Services</a><a href="/service-areas/">Service areas</a></div>
+<div><h3>Quick links</h3><a href="/">Home</a><a href="/about/">About</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a><a href="/faq/">Pricing &amp; FAQs</a><a href="/services/">Services</a><a href="/service-areas/">Service areas</a></div>
 <div><h3>Service areas</h3>${AR.map(x => `<a href="${areaPath(x)}">${x}</a>`).join('')}</div></div>
 <div class="wrap legal">&copy; ${YEAR} ${BN}. All rights reserved. &middot; <a href="/privacy-policy/">Privacy Policy</a></div></footer>`;
 
