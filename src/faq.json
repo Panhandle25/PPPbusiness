@@ -1,0 +1,36 @@
+{
+  "_HOW_TO_EDIT": "Change the values inside the quotation marks only. Keep every comma and quotation mark. {{serviceCallFee}} style tags in the text are filled in automatically from the 'fees' list below.",
+
+  "fees": {
+    "serviceCallFee": "$50",
+    "diagnosticFee": "$99",
+    "afterHoursRate": "$125 per hour",
+    "responseTime": "within the hour"
+  },
+
+  "intro": "We believe in upfront pricing. Here are our fees and policies, so you know what to expect before you call.",
+
+  "glance": [
+    { "label": "Service call fee", "value": "{{serviceCallFee}}", "note": "Covers our travel time. Credited to your repair when you book the same day." },
+    { "label": "Diagnostic fee", "value": "{{diagnosticFee}}", "note": "Covers travel and time to diagnose the issue. Credited to your repair when you book the same day." },
+    { "label": "Nights & weekends", "value": "{{afterHoursRate}}", "note": "Holiday service is quoted before we arrive." },
+    { "label": "Estimates", "value": "Free", "note": "You receive the price before any work begins." }
+  ],
+
+  "faqs": [
+    { "id": "service-call", "q": "How much is your service call fee?",
+      "a": "Our service call fee is {{serviceCallFee}}. It covers our travel time to your home. If you book the repair with us the same day, the fee is credited toward the cost of the work." },
+    { "id": "diagnostic", "q": "How much is your diagnostic fee?",
+      "a": "Our diagnostic fee is {{diagnosticFee}}. It covers our travel and the time needed to diagnose the problem. If you book the repair the same day, the fee is credited toward the cost of the work." },
+    { "id": "after-hours", "q": "What are your after-hours, weekend, and holiday rates?",
+      "a": "Nights and weekends are billed at {{afterHoursRate}}. Holiday service is quoted before we arrive, so there are no hidden costs." },
+    { "id": "estimates", "q": "Do you charge for estimates?",
+      "a": "No. Our estimates are free, and you will receive the price before any work begins." },
+    { "id": "payment", "q": "How and when do I pay?",
+      "a": "We accept credit cards through online payment. Payment is due upon completion of the job." },
+    { "id": "warranty", "q": "Do you offer a warranty?",
+      "a": "Yes. All parts we install are covered by the manufacturer's warranty." },
+    { "id": "scheduling", "q": "How quickly can I get an appointment?",
+      "a": "We typically respond {{responseTime}} to schedule your onsite appointment. We always call ahead before we arrive, so you know when to expect us." }
+  ]
+}
