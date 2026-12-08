@@ -25,7 +25,7 @@ function nav(cur) {
     `<li><button aria-haspopup="true">Service Areas ▾</button><div class="dd">${a('/service-areas/', 'All areas', cur)}${AR.map(x => a(areaPath(x), x, cur)).join('')}</div></li></ul>`;
 }
 
-const header = cur => `<header><div class="wrap top"><a class="brand" href="/"><img src="/assets/logo.png" alt="${BN} logo" width="48" height="56"><span>${BN}<small>Expert Service for Your Home &amp; Pool</small></span></a>
+const header = cur => `<header><div class="wrap top"><a class="brand" href="/"><img src="/assets/logo.png" alt="${BN} logo" width="48" height="56"><span>${BN}<small>Keeping the Emerald Coast flowing!</small></span></a>
 <a class="call" href="${TEL}"><span>24/7 Emergency Plumber: </span>${PH}</a></div><nav aria-label="Main">${nav(cur)}</nav></header>`;
 
 const footer = `<footer><div class="wrap"><div><h3>${BN}, LLC</h3>Navarre, FL<br><a href="${TEL}">${PH}</a>Licensed &amp; insured</div>
